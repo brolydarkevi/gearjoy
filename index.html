@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GearJoy AI — Landing Workflow & Prototype</title>
+  <meta name="description" content="Project workflow and single-file prototype for GearJoy AI landing page (HTML/CSS/JS). Includes dev tasks, git commands, deployment steps, and a working mockup." />
+  <style>
+    /* ------------------------
+       GearJoy — Minimal Landing Prototype
+       Contains: styles for layout, hero, features, testimonials, footer
+       ------------------------ */
+    :root{
+      --bg:#0f1724; /* deep navy */
+      --card:#0b1220;
+      --muted:#94a3b8;
+      --accent:#00a3ff;
+      --gold:#ffbf00;
+      --glass: rgba(255,255,255,0.04);
+      --radius:16px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,#071022 0%,#071827 100%);color:#e6eef6;line-height:1.5}
+    .container{max-width:1100px;margin:0 auto;padding:36px}
+
+    header{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+    .logo{display:flex;gap:12px;align-items:center}
+    .logo-mark{width:48px;height:48px;background:linear-gradient(135deg,var(--accent),var(--gold));border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800}
+    .logo-mark span{font-family:monospace;color:#071827}
+    nav a{color:var(--muted);margin-left:18px;text-decoration:none}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;padding:36px 0}
+    .eyebrow{color:var(--gold);font-weight:700;margin-bottom:8px}
+    h1{font-size:42px;margin:0 0 10px}
+    p.lead{color:var(--muted);margin:0 0 22px}
+    .cta{display:flex;gap:12px}
+    .btn{padding:12px 18px;border-radius:10px;border:0;cursor:pointer;font-weight:700}
+    .btn-primary{background:linear-gradient(90deg,var(--accent),#00d1ff);color:#032031}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+
+    .mockup{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(0,0,0,0.15));padding:18px;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,0.6)}
+    .chat{height:420px;width:380px;background:linear-gradient(180deg,#071827,#0b1220);border-radius:10px;padding:14px;display:flex;flex-direction:column}
+    .chat .title{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+    .chat .title h4{margin:0}
+    .messages{flex:1;overflow:auto;padding-right:8px}
+    .bubble{display:inline-block;padding:10px 12px;border-radius:12px;margin:8px 0;max-width:85%}
+    .bubble.ai{background:linear-gradient(90deg,var(--accent),#36d1ff);color:#031722;border-radius:12px 12px 12px 3px}
+    .bubble.user{background:rgba(255,255,255,0.06);color:var(--muted);border-radius:12px 12px 3px 12px}
+    .chat-input{display:flex;gap:8px;margin-top:12px}
+    .chat-input input{flex:1;padding:10px 12px;border-radius:10px;background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted)}
+
+    /* Features */
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:36px 0}
+    .card{background:var(--card);padding:18px;border-radius:14px}
+    .card h3{margin:10px 0}
+    .muted{color:var(--muted);font-size:0.95rem}
+
+    /* Workflow box */
+    .workflow{background:linear-gradient(90deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));padding:18px;border-radius:12px;margin-top:28px}
+    .wf-steps{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .wf-step{background:var(--glass);padding:12px;border-radius:10px}
+
+    footer{border-top:1px solid rgba(255,255,255,0.03);padding:24px 0;margin-top:36px;color:var(--muted)}
+
+    /* Responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr}
+      .mockup{order:2}
+      .features{grid-template-columns:1fr}
+      .wf-steps{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">
+        <img src="landing_project\static\images\cpylogo.png" alt="GearJoy Logo" style="display:none" />
+        <!-- <div class="logo-mark"><span>GJ</span></div> -->
+        <div>
+          <div style="font-weight:700">GearJoy</div>
+          <div style="font-size:12px;color:var(--muted)">AI that powers your everyday joy</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#features">Features</a>
+        <a href="#wf">Workflow</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section class="hero">
+        <div>
+          <div class="eyebrow">Launch faster • Sell smarter</div>
+          <h1>Run your store. Live your life.</h1>
+          <p class="lead">GearJoy AI automates inventory, fulfillment, and customer conversations with BROLY — a human-like assistant built for ecommerce operators.</p>
+
+          <div class="cta">
+            <button class="btn btn-primary" id="startBtn">Start Free</button>
+            <button class="btn btn-ghost" id="demoBtn">See it in action</button>
+          </div>
+
+          <div class="workflow" id="wf" style="margin-top:20px">
+            <h3 style="margin:0 0 8px">Project Workflow (Summary)</h3>
+            <div class="wf-steps">
+              <div class="wf-step">
+                <b>Phase 1 — Plan</b>
+                <ul class="muted"><li>Define MVP features: Inventory sync, Chat assistant, Fulfillment rules</li><li>Choose integrations: Shopify, Amazon, WooCommerce</li><li>Decide infra: Vercel/Netlify for static + serverless functions</li></ul>
+              </div>
+              <div class="wf-step">
+                <b>Phase 2 — Build</b>
+                <ul class="muted"><li>Prototype UI (this file)</li><li>Implement API adapters (Node/Express or Cloud Functions)</li><li>Auth (JWT / OAuth for store integrations)</li></ul>
+              </div>
+
+              <div class="wf-step">
+                <b>Phase 3 — Test</b>
+                <ul class="muted"><li>Unit tests for API logic</li><li>Integration tests with a sandbox store</li><li>Accessibility & performance audits</li></ul>
+              </div>
+              <div class="wf-step">
+                <b>Phase 4 — Launch</b>
+                <ul class="muted"><li>CI/CD pipeline (GitHub Actions)</li><li>Monitor (Sentry) & analytics (Plausible/GA)</li><li>Collect feedback & iterate</li></ul>
+              </div>
+            </div>
+
+            <div style="margin-top:12px;color:var(--muted);font-size:0.92rem">
+              <b>Commands & Tips:</b>
+              <pre style="background:transparent;color:var(--muted);padding:8px;margin:6px 0;border-radius:8px">git init
+git checkout -b feature/initial-ui
+# create PR -> run GH actions -> deploy to preview</pre>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Mockup chat -->
+        <aside class="mockup">
+          <div class="chat" id="chat">
+            <div class="title"><div style="width:40px;height:40px;border-radius:10px;background:linear-gradient(90deg,var(--accent),var(--gold))"></div><h4>BROLY — GearJoy Assistant</h4></div>
+            <div class="messages" id="messages">
+              <div class="bubble ai">Hello! I can check stock, suggest reorders, and reply to customers. Try: "Show low stock items"</div>
+            </div>
+
+            <div class="chat-input">
+              <input id="userInput" placeholder="Type a command (try: 'low stock')" />
+              <button class="btn btn-primary" id="sendBtn">Send</button>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- Features -->
+      <section id="features">
+        <h2 style="margin-top:6px">Core Features</h2>
+        <div class="features">
+          <div class="card">
+            <h3>Smart Inventory</h3>
+            <div class="muted">Auto-sync across channels, SKU mapping, low-stock alerts and reorder suggestions.</div>
+          </div>
+          <div class="card">
+            <h3>AI Conversations</h3>
+            <div class="muted">BROLY handles FAQs, order lookups, returns, and cross-sell suggestions with conversational context.</div>
+          </div>
+          <div class="card">
+            <h3>Fulfillment Intelligence</h3>
+            <div class="muted">Optimize dispatch routes, pickup rules, and fulfillment center selection.</div>
+          </div>
+        </div>
+
+        <div class="card" style="display:flex;gap:18px;align-items:center">
+          <div style="flex:1">
+            <h3>Detailed Project Workflow (Expanded)</h3>
+            <ol class="muted">
+              <li><b>Requirement Gathering</b> — interviews with 3-5 store owners; list pain points.</li>
+              <li><b>MVP Definition</b> — inventory sync (read-only), chat reply templates, dashboard metrics.</li>
+              <li><b>Tech Stack</b> — Frontend: static site (HTML/CSS/VanillaJS or React). Backend: Node + Express or Cloud Functions. DB: PostgreSQL or Firebase for fast iteration.</li>
+              <li><b>Integrations</b> — Shopify OAuth, Amazon SP-API, Payment webhooks.</li>
+              <li><b>Security</b> — store tokens encrypted, role-based access, rate limiting.</li>
+              <li><b>Testing</b> — Jest for unit, Playwright for E2E.</li>
+              <li><b>Observability</b> — Sentry, Prometheus (if needed), and logs to Cloudwatch/Stackdriver.</li>
+            </ol>
+          </div>
+          <div style="width:260px">
+            <h4>Deliverables</h4>
+            <ul class="muted">
+              <li>Clickable prototype</li>
+              <li>Public landing + docs</li>
+              <li>Backend MVP with 2 integrations</li>
+            </ul>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- CTA -->
+      <section style="margin-top:28px;display:flex;justify-content:space-between;align-items:center;padding:18px;background:linear-gradient(90deg,#071827, #071022);border-radius:12px">
+        <div>
+          <h3 style="margin:0">Ready to power your store with joy?</h3>
+          <div class="muted">Start with a free trial — no credit card required.</div>
+        </div>
+        <div>
+          <button class="btn btn-primary" id="startBtn2">Start Free</button>
+        </div>
+      </section>
+
+    </main>
+
+    <footer id="contact">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div>
+          <div style="font-weight:700">GearJoy</div>
+          <div class="muted">Built with love. Deployed with care.</div>
+        </div>
+        <div class="muted">© GearJoy 2025 • <a href="#" style="color:var(--muted)">Privacy</a> • <a href="#" style="color:var(--muted)">Terms</a></div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // ------------------------
+    // Mock interactions and workflow helpers
+    // ------------------------
+
+    // Simple fake "assistant" to demonstrate the flow. Replace with calls to your backend/LLM.
+    const messagesEl = document.getElementById('messages');
+    const userInput = document.getElementById('userInput');
+    const sendBtn = document.getElementById('sendBtn');
+
+    function appendBubble(text, who='ai'){
+      const d = document.createElement('div');
+      d.className = 'bubble ' + (who === 'ai' ? 'ai' : 'user');
+      d.textContent = text;
+      messagesEl.appendChild(d);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+
+    sendBtn.addEventListener('click', ()=>{
+      const v = userInput.value.trim();
+      if(!v) return;
+      appendBubble(v,'user');
+      userInput.value='';
+
+      // mock processing
+      setTimeout(()=>{
+        // Simple rules for demonstration
+        const lower = v.toLowerCase();
+        if(lower.includes('low stock') || lower.includes('low') || lower.includes('stock')){
+          appendBubble('I found 3 low-stock SKUs: GEAR-TOY-01 (2 left), PLUSH-12 (1 left), BLOCK-9 (4 left). Should I create a reorder?');
+        } else if(lower.includes('orders')){
+          appendBubble('There are 18 new orders. 5 pending payment, 3 awaiting fulfillment. Want details?');
+        } else if(lower.includes('hello')||lower.includes('hi')){
+          appendBubble('Hi! How can I help today? Try: "show low stock" or "list orders"');
+        } else {
+          appendBubble("Sorry — this prototype isn't connected to a real backend. In production, BROLY would call an API and return structured results.");
+        }
+      },700);
+    });
+
+    // Quick keyboard support
+    userInput.addEventListener('keydown',(e)=>{ if(e.key === 'Enter'){ sendBtn.click(); }});
+
+    // CTA buttons demo
+    document.getElementById('startBtn').addEventListener('click',()=>{ alert('Start Free clicked — wire this to signup flow.')});
+    document.getElementById('demoBtn').addEventListener('click',()=>{ window.scrollTo({top:document.getElementById('wf').offsetTop-40,behavior:'smooth'})});
+    document.getElementById('startBtn2').addEventListener('click',()=>{ alert('Start Free clicked — wire this to signup flow.')});
+
+    /* ------------------------
+       Developer Workflow Checklist (exposed in console)
+       ------------------------ */
+    console.log('\nGEARJOY WORKFLOW CHECKLIST');
+    console.log('1) Project setup: git repo, .gitignore, README.md, LICENSE');
+    console.log("2) Use feature branches: feature/ui, feature/inventory-api, feature/auth");
+    console.log('3) Local dev: serve this file with a local static server for quick iteration: npx serve or python -m http.server 5173');
+    console.log('4) CI: GitHub Actions -> build -> run tests -> deploy to Vercel/Netlify');
+    console.log('5) Backend: endpoints: /api/auth, /api/shopsync, /api/broly/reply');
+    console.log('6) Use a mock store for integration tests (sample dataset in /mocks)');
+
+  </script>
+</body>
+</html>
